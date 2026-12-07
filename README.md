@@ -195,7 +195,7 @@ linker fixes 6.55 mm of it before any design choice is made, since the plate rec
 put the board surface 4.95 mm below the outer face.
 
 The lid clicks into the tray on four beads, the outside corners and edges are rounded, and the three
-button caps drop in from the inside and are held by a ridge. The board itself carries a keepout around
+button caps drop in from the inside and are held by a flange. The board itself carries a keepout around
 `J1` so components cannot creep into the space the linker pocket needs.
 
 **The case has been printed and fitted to a real board**, which took several rounds. The button caps

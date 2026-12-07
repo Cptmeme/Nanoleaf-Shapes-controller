@@ -692,31 +692,35 @@ than out of any wall: one connected solid, one opening (the pocket), recess wall
 2.70 mm with 89% at 2.5 or more, pocket wall still 2.55 mm at the board plane, same eight posts, same
 1.10 mm front floor.
 
-**The buttons are separate prints, held captive by their own ridge.** They were integral pads on a thin
+**The buttons are separate prints, held captive by their own flange.** They were integral pads on a thin
 flexure ring, which assumes the lid bends every time somebody presses it -- a fatigue crack waiting to
 happen in a printed part, and the thinner the case got the worse it looked. Now the lid has a stepped
 opening and the button drops in from the inside:
 
 | | |
 |---|---|
-| cap | the size of the old pad, standing **1.00 mm** proud of the lid |
-| opening | cap **+0.25 mm per side**, a sliding fit, not a flexing one |
-| ridge | cap **+1.20 mm per side**, so it overhangs the opening by **0.95 mm** and cannot pass back out |
-| counterbore | **0.80 mm** deep from the lid's inner face, leaving 0.80 mm of lid above it as the step |
-| boss | sized from the switch's own plunger, closing to 0.10 mm above it |
+| opening | **0.20 mm per side** over the pad's nominal size (11 x 9, 18 x 13), chamfered on the outer face |
+| cap | **0.10 mm per side** over nominal, so a **0.10 mm** sliding fit in the opening, standing **1.00 mm** proud |
+| flange | cap **+0.60 mm per side**, so it bears on **0.50 mm** of step and cannot pass back out |
+| bore | **0.90 mm** deep from the lid's inner face, **0.20 mm** clear of the flange all round |
+| actuator | the flange's flat underside, **0.30 mm** above the switch at rest. No boss |
 
 There is only `BACK_GAP` = 0.35 mm between the switch and the lid's inner face, nowhere near enough to
-hang a ridge in, so the ridge lives **inside the lid's own thickness**. The switch's spring pushes the
-button out until the ridge meets the step; the board stops it going the other way once assembled. Fit it
-to the lid before the board goes in.
+hang a flange in, so the flange lives **inside the lid's own thickness**. The switch's spring pushes the
+button out until the flange meets the step, and the board stops it going the other way once assembled.
+Fit the caps to the lid before the board goes in.
 
-Full press is 0.10 of free play plus 0.25 of switch travel, and the counterbore is 0.80 deep, so the ridge
-is still **0.45 mm into the step** at the bottom of the stroke. Checked by the build, along with the cap
-clearing both the lid and the board.
+**The flange runs all the way down to the actuator face.** It used to be a 0.30 mm plate under the step,
+with the cap cut back to a narrower waist below it. Printed proud face down, that flange was an overhang all
+round and the first layer was the small rounded face, which let go of the bed in PETG. Filling the waist
+(it was only 0.65 mm tall) turns each cap into a wide block with the pad standing on it, so it prints
+actuator face down with no overhang at all, and the rounded face a finger meets comes out as a clean top
+surface. The caps also grew by 0.10 mm per side at the same time, because they felt loose in the opening.
 
-*A note on how that check is written:* the first version tested whether the pressed cap still intersected
-the lid, which it never does -- the whole point is a sliding fit. Captivity is engagement, not
-interference, so it measures how much ridge is left under the step instead.
+Full press is 0.30 of free play plus 0.25 of switch travel, and the bore is 0.90 deep, so the flange's top
+is still **0.35 mm inside the bore** at the bottom of the stroke and has nothing to snag on coming back.
+The build checks that, along with the cap clearing the lid and the board at rest, clearing the lid and
+every other part on the board at full press, and fouling the step if it is pulled out.
 
 **The case checks itself.** The build intersects both parts against the populated board and reports any
 clash by reference. Cavities are cut to courtyards, which overstate, but the check runs against fab-layer
@@ -771,7 +775,8 @@ posts and rim under its front, the board edge at the 0.30 mm wall fit.
 
 **Printing.** The tray goes **outer face down**: the pocket wall's latching face then prints as a top
 surface, which is the whole reason the pocket test had to be split, and the only bridge is the 17.34 mm
-span closing the plate recess. The lid goes **button pads down**.
+span closing the plate recess. The lid goes **room face down**. The button caps print **as they come out of
+the file, actuator face down**: no overhang, and the biggest face on the bed.
 
 **Print `enclosure_tray_comb.stl`, not `enclosure_tray.stl`.** It is the tray with a loose comb sitting in
 the linker recess, holding up that bridge while it prints. The bridge is the floor the linker plate rests
@@ -785,6 +790,15 @@ With it on, the floor's first layer is printed as round strands that hang 0.22 m
 should be, and they settle on the comb lower still. The plate then stands proud and the linker will not
 latch. Check the preview before printing: at z 2.48 the bridge across the recess should be 0.12 mm tall,
 not 0.33. These settings gave cases that latch on an Ender-3 V2 in PLA+.
+
+**In PETG, use the PLA insert instead of the comb.** Slice `enclosure_tray.stl` (no comb) with the same
+settings, and print `recess_insert_pla.stl` in PLA, 0.12 mm layers, 100 % infill. The insert is the recess
+less 0.20 mm all round, with the comb's grip, and stops at 2.36 mm, the top of the last layer under the
+floor. Add a pause before the layer at **z 2.48** and drop the insert into the recess, grip out of the open
+end. PETG barely bonds to PLA, so the floor's first layer goes straight onto the insert instead of across
+air and lifts off it as cleanly as off the bed. Dropping the bed to 70 °C a few layers earlier keeps the
+PLA firm while it sits there. This gave a case that latches, with clean buttons, on a Prusa CORE One in
+PETG with thick bridges off and a bridge flow ratio of 1.
 
 **The board mock comes in three files.** `board_mock_front.stl` and `board_mock_back.stl` are the halves,
 split down the board's mid-plane with their parts facing up, to be glued back to back into a 1.60 mm board
